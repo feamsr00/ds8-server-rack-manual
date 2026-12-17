@@ -34,6 +34,10 @@ Start with the tooltip and the event log, in that order. Between them they expla
    | Lamps and beacon | Front panel and top of the cabinet      | What needs attention at a glance; see   |
    |                  |                                         | :ref:`4.12 <sec-4-12>`                  |
    +------------------+-----------------------------------------+-----------------------------------------+
+   | Alarm list       | Alarms program                          | Everything in alarm now, with priority  |
+   |                  |                                         | and source, and the last 40 alarms that |
+   |                  |                                         | have ended; see :ref:`5.20 <os-alarms>` |
+   +------------------+-----------------------------------------+-----------------------------------------+
    | Event log        | Events program                          | What happened and when, newest first,   |
    |                  |                                         | with warnings and errors marked. It     |
    |                  |                                         | holds the last 40 entries and is not    |
@@ -174,12 +178,13 @@ The tables below are grouped by subject. In each, the possible causes are listed
    | The core runs hot but has not tripped   | Worn filter, **FAN** trim low, or fans  | Clean the filter, set the fans to Auto, |
    |                                         | on Manual                               | or raise the **FAN** trim               |
    +-----------------------------------------+-----------------------------------------+-----------------------------------------+
-   | The alarm keeps sounding                | On battery, above the alarm             | **MUTE** silences it until the cause    |
-   |                                         | temperature, filter pulled, or an alarm | clears; the Dashboard lists rule and    |
-   |                                         | raised by a rule or library task        | task alarms                             |
+   | The alarm keeps sounding                | An alarm in the alarm list that nobody  | Open Alarms (**MUTE** with the          |
+   |                                         | has acknowledged, even one whose cause  | modifier) and acknowledge it with       |
+   |                                         | has gone; or the rack is overheated     | **F1**, or all of them with **F2**      |
    +-----------------------------------------+-----------------------------------------+-----------------------------------------+
-   | There is no alarm although something is | **MAINT** is on, or the **ALRM** switch | Switch **MAINT** off and **ALRM** on    |
-   | wrong                                   | is off                                  |                                         |
+   | There is no alarm although something is | **MAINT** is on, the **ALRM** switch is | Switch **MAINT** off and **ALRM** on;   |
+   | wrong                                   | off, the alarm is muted, or the alarm   | look at the alarm list, where muted and |
+   |                                         | was shelved                             | shelved alarms still appear             |
    +-----------------------------------------+-----------------------------------------+-----------------------------------------+
    | The beeper is silent but the beacon     | The **BEEP** DIP switch is off          | Switch **BEEP** on                      |
    | flashes                                 |                                         |                                         |
@@ -336,6 +341,18 @@ The front panel and every switch on it are described in :ref:`4 Controls and ind
    +-----------------------------------+-----------------------------------------+-----------------------------------------+
    | A scene recall changed devices in | Scenes act on every device on the       | Check what a scene holds before you     |
    | another room                      | rack's data network                     | recall it                               |
+   +-----------------------------------+-----------------------------------------+-----------------------------------------+
+   | A linked rack takes over the      | It stands by for this rack and has not  | Check the link in Links; the standby    |
+   | automation unexpectedly           | seen it for 15 s: this rack lost power  | rack waits again by itself once it sees |
+   |                                   | or storage, or the link was lost        | its partner                             |
+   +-----------------------------------+-----------------------------------------+-----------------------------------------+
+   | A sequence stops with a fault     | A Set device step could not write for   | Read the fault in Sequences or the      |
+   |                                   | 10 s, or a Wait until step ran out of   | alarm list, fix the cause, and press    |
+   |                                   | time                                    | **F1** in Sequences to reset it         |
+   +-----------------------------------+-----------------------------------------+-----------------------------------------+
+   | Rules, tasks and sequences do     | The rack stands by for a linked rack    | Nothing, if that is intended; otherwise |
+   | nothing, but the rack is online   | that is running                         | press **F3** in Links to switch standby |
+   |                                   |                                         | off                                     |
    +-----------------------------------+-----------------------------------------+-----------------------------------------+
 
 9.4.7 Saves and other mods

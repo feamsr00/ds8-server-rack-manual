@@ -22,7 +22,7 @@ Every player needs the mod. The host runs all of the rack's logic: storage, proc
 .. index::
    single: Saved games
 
-The rack and its drives are saved with the world. Almost everything you can set is kept; the two exceptions are the event log and the performance graphs, which start empty after every load.
+The rack and its drives are saved with the world. Almost everything you can set is kept; the exceptions are the event log and the graphs, on the Perf program and on the dashboard tiles, which start empty after every load.
 
 .. _table-13-1:
 
@@ -33,15 +33,19 @@ The rack and its drives are saved with the world. Almost everything you can set 
    +============+======================================================+
    | Each rack  | Every switch and knob position, the patch cables,    |
    |            | the I/O ports, the scratch cells, the BIOS settings, |
-   |            | the logger channels, rules, scenes and library       |
-   |            | tasks, the counters, the core temperature, the UPS   |
-   |            | charge, filter condition and battery health, the OS  |
-   |            | version, and the debugger's breakpoints              |
+   |            | the logger channels, rules, scenes, library tasks,   |
+   |            | sequences and dashboard tiles, the alarm list and    |
+   |            | its history, the processors' memory windows, the     |
+   |            | standby partner and alarm forwarding, the counters,  |
+   |            | the core temperature, the UPS charge, filter         |
+   |            | condition and battery health, the OS version, and    |
+   |            | the debugger's breakpoints                           |
    +------------+------------------------------------------------------+
    | Each drive | All of its cells, its eight program slots, the       |
    |            | automation backup and the patch-field backup         |
    +------------+------------------------------------------------------+
-   | Not saved  | The event log and the performance graphs             |
+   | Not saved  | The event log, the performance graphs and the graphs |
+   |            | on the dashboard tiles                               |
    +------------+------------------------------------------------------+
 
 Because the drive carries its own cells, programs and backups, a drive moved to another rack, or carried to another base, takes all of that with it. How to use this for backups is explained in :ref:`6 Storage and data handling <ch-storage>`.
@@ -84,7 +88,7 @@ The safety notices are collected in :ref:`2 Safety <ch-safety>`.
 .. index::
    single: Other mods
 
-The rack is an ordinary device to the game, so most mods that work with devices work with it. Three are known to work together with it.
+The rack is an ordinary device to the game, so most mods that work with devices work with it. Four are known to work together with it.
 
 .. _table-13-3:
 
@@ -98,6 +102,10 @@ The rack is an ordinary device to the game, so most mods that work with devices 
    +----------------+----------------------------------------------------+
    | StationeersLua | Lua chips run in the rack's sockets alongside IC10 |
    |                | chips                                              |
+   +----------------+----------------------------------------------------+
+   | Modular        | The rack sees the devices behind its switchboard   |
+   | Switchboards   | cabinets, unless the server setting                |
+   |                | ``FollowSwitchboards`` is off                      |
    +----------------+----------------------------------------------------+
    | Data Centre    | The mod's Workshop page says the two work side by  |
    |                | side                                               |
@@ -120,10 +128,14 @@ The rack does its work on fixed intervals, which matters when you reason about h
    +====================================================+======================================+
    | Rack state: power, heat, UPS, panel                | Four times a second                  |
    +----------------------------------------------------+--------------------------------------+
-   | Automation: rules, scenes, library tasks and print | Every half second                    |
-   | jobs                                               |                                      |
+   | Automation: rules, scenes, library tasks, print    | Every half second                    |
+   | jobs, sequences and the alarm list                 |                                      |
    +----------------------------------------------------+--------------------------------------+
    | Rescan of the data network                         | Once a second                        |
+   +----------------------------------------------------+--------------------------------------+
+   | Links to other racks                               | Every 2 s                            |
+   +----------------------------------------------------+--------------------------------------+
+   | Dashboard tile history                             | A sample every 4 s                   |
    +----------------------------------------------------+--------------------------------------+
    | Processors                                         | Every game tick, like any IC housing |
    +----------------------------------------------------+--------------------------------------+

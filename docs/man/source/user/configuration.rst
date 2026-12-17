@@ -73,8 +73,8 @@ The setup utility is reached through the **BIOS** button, a small red button hid
    | Power-on self test     | Quick, **Normal**, Full memory test | Length of the boot screen: 1.2, 4 or 8  |
    |                        |                                     | s                                       |
    +------------------------+-------------------------------------+-----------------------------------------+
-   | Start program          | **System** … Dashboard              | The program shown after power-up and    |
-   |                        |                                     | after **RESET**                         |
+   | Start program          | **System** … Links, in              | The program shown after power-up and    |
+   |                        | program-number order                | after **RESET**                         |
    +------------------------+-------------------------------------+-----------------------------------------+
    | After power loss       | **Restart**, Stay off               | With Stay off, the rack waits for       |
    |                        |                                     | **RESET** when mains returns            |
@@ -197,9 +197,7 @@ The server settings belong to the mod rather than to any one rack, and they appl
    single: FilterLifeHoursV2 (server setting)
    single: KeyRequired (server setting)
    single: SharpScreens (server setting)
-   single: ScreenGlass (server setting)
-   single: LcdCharacter (server setting)
-   single: ScreenLight (server setting)
+   single: FollowSwitchboards (server setting)
 
 .. _table-7-4:
 
@@ -262,18 +260,11 @@ The server settings belong to the mod rather than to any one rack, and they appl
    |           |                          |         |            | close, without flicker  |
    |           |                          |         |            | at an angle             |
    +-----------+--------------------------+---------+------------+-------------------------+
-   | 5 Display | ``ScreenGlass``          | On      | On, off    | A faint glass in front  |
-   |           |                          |         |            | of the displays, with   |
-   |           |                          |         |            | dust, scratches and     |
-   |           |                          |         |            | reflections             |
-   +-----------+--------------------------+---------+------------+-------------------------+
-   | 5 Display | ``LcdCharacter``         | On      | On, off    | An old-LCD look, with   |
-   |           |                          |         |            | viewing-angle shifts    |
-   |           |                          |         |            | and edge bleed          |
-   +-----------+--------------------------+---------+------------+-------------------------+
-   | 5 Display | ``ScreenLight``          | On      | On, off    | The monitor casts a     |
-   |           |                          |         |            | soft light in the       |
-   |           |                          |         |            | colour of its picture   |
+   | 6 Network | ``FollowSwitchboards``   | On      | On, off    | With the Modular        |
+   |           |                          |         |            | Switchboards mod, the   |
+   |           |                          |         |            | rack also sees the      |
+   |           |                          |         |            | devices behind its      |
+   |           |                          |         |            | switchboard cabinets    |
    +-----------+--------------------------+---------+------------+-------------------------+
 
 .. admonition:: NOTICE

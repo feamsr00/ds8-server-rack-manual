@@ -134,13 +134,13 @@ C.3 Service bay
    +-----------------------------------------+--------+-----------------------------------------+
    | UPS back in circuit                     | W      | **BYPASS** was switched off             |
    +-----------------------------------------+--------+-----------------------------------------+
-   | Maintenance mode on - alarms and remote | W      | **MAINT** was switched on               |
-   | control suspended                       |        |                                         |
+   | Maintenance mode on: alarms and remote  | W      | **MAINT** was switched on               |
+   | control off                             |        |                                         |
    +-----------------------------------------+--------+-----------------------------------------+
    | Maintenance mode off                    | W      | **MAINT** was switched off              |
    +-----------------------------------------+--------+-----------------------------------------+
-   | Battery reconditioning started - no     | W      | **BATT** was pressed                    |
-   | backup for 60 seconds                   |        |                                         |
+   | Battery reconditioning: no backup for   | W      | **BATT** was pressed                    |
+   | 60 seconds                              |        |                                         |
    +-----------------------------------------+--------+-----------------------------------------+
    | Battery reconditioned - health 100 %    | I      | Reconditioning finished                 |
    +-----------------------------------------+--------+-----------------------------------------+
@@ -265,6 +265,13 @@ C.5 Storage
    +----------------------------------------+-------+---------------------------------------+
    | Logger channel *n* stopped             | I     | The channel stopped recording         |
    +----------------------------------------+-------+---------------------------------------+
+   | Drive in bay *n* backed up to *rack*   | I     | **F4** in Links copied the drive onto |
+   |                                        |       | the drive in the same bay of a linked |
+   |                                        |       | rack                                  |
+   +----------------------------------------+-------+---------------------------------------+
+   | Drive in bay *n* overwritten by a      | I     | A linked rack copied its drive onto   |
+   | backup from *rack*                     |       | this rack's drive in that bay         |
+   +----------------------------------------+-------+---------------------------------------+
 
 C.6 Processors
 --------------
@@ -299,8 +306,8 @@ C.6 Processors
    | Processor *n*: program changed on the | I     | The Editor tab of the CPU program wrote |
    | rack (*n* lines)                      |       | a change to the chip                    |
    +---------------------------------------+-------+-----------------------------------------+
-   | Processor *n*: "*title*" loaded from  | I     | A stored program was loaded into the    |
-   | drive #\ *serial* slot *n*            |       | chip                                    |
+   | CPU *n*: "*title*" from drive #\      | I     | A stored program was loaded into the    |
+   | *serial* slot *n*                     |       | chip                                    |
    +---------------------------------------+-------+-----------------------------------------+
    | Processor *n*: program saved to drive | I     | The chip's program was stored on a      |
    | #\ *serial* slot *n*                  |       | drive                                   |
@@ -320,6 +327,15 @@ C.6 Processors
    | Processor I/O disabled - programs     | W     | **I/O** was switched off                |
    | cannot reach devices                  |       |                                         |
    +---------------------------------------+-------+-----------------------------------------+
+   | Processor *n* memory window           | I     | The processor was given a memory window |
+   | *first*-*last*                        |       | on those cells                          |
+   +---------------------------------------+-------+-----------------------------------------+
+   | Processor *n* sees the whole memory   | I     | The processor's memory window was       |
+   | again                                 |       | removed                                 |
+   +---------------------------------------+-------+-----------------------------------------+
+   | *n* I/O port binding(s) cleared       | W     | **CLR** in Network cleared the I/O      |
+   |                                       |       | ports                                   |
+   +---------------------------------------+-------+-----------------------------------------+
 
 C.7 Automation
 --------------
@@ -338,8 +354,8 @@ C.7 Automation
    +-----------------------------------------+-------+----------------------------------------+
    | Scene "*name*" recalled (*n* settings)  | I     | A scene was applied to the devices     |
    +-----------------------------------------+-------+----------------------------------------+
-   | Scene "*name*" stored (*n* settings of  | I     | A scene was stored                     |
-   | *n* devices)                            |       |                                        |
+   | Scene "*name*" stored: *n* settings,    | I     | A scene was stored                     |
+   | *n* devices                             |       |                                        |
    +-----------------------------------------+-------+----------------------------------------+
    | *Library program* started               | I     | A library task was started             |
    +-----------------------------------------+-------+----------------------------------------+
@@ -368,8 +384,51 @@ C.7 Automation
    +-----------------------------------------+-------+----------------------------------------+
    | Job: *n* x *item* on *printer*          | I     | A print job was queued                 |
    +-----------------------------------------+-------+----------------------------------------+
-   | Job stopped: *item* on *printer*,       | W     | Someone changed the printer's recipe,  |
-   | recipe changed by hand                  |       | so the rack stopped the job            |
+   | Recipe changed by hand, job ended:      | W     | Someone changed the printer's recipe,  |
+   | *item*                                  |       | so the rack ended the job              |
+   +-----------------------------------------+-------+----------------------------------------+
+   | ALARM P\ *n*: *text*                    | E     | A new alarm entered the alarm list     |
+   |                                         |       | with priority *n*. Rule alarms log     |
+   |                                         |       | their own message instead              |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Alarm acknowledged: *text*              | I     | Someone acknowledged the alarm in      |
+   |                                         |       | Alarms                                 |
+   +-----------------------------------------+-------+----------------------------------------+
+   | *n* alarm(s) acknowledged               | I     | **F2** in Alarms acknowledged every    |
+   |                                         |       | alarm in the list                      |
+   +-----------------------------------------+-------+----------------------------------------+
+   | *n* alarm(s) acknowledged remotely      | I     | A linked rack acknowledged this rack's |
+   |                                         |       | alarms with **F1** in Links            |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Alarm over: *text*                      | I     | The cause of the alarm has gone. Not   |
+   |                                         |       | logged for rule alarms                 |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Alarm history cleared (*n*)             | I     | **CLR** in Alarms cleared the history  |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Sequence *n* (*name*) started *how*     | I     | A sequence was started by hand, by     |
+   |                                         |       | rule *n* or by sequence *n*            |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Sequence *n* done                       | I     | A sequence ran past its last step or   |
+   |                                         |       | reached an End step                    |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Sequence *n* stopped by hand            | I     | **F1** stopped the sequence. The same  |
+   |                                         |       | message reads stopped by rule *n*, or  |
+   |                                         |       | reset after a fault                    |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Sequence *n* fault: *reason*            | E     | A step failed: "step *k*: could not    |
+   |                                         |       | set *device*" after 10 s, or "step     |
+   |                                         |       | *k*: waited *n* s for *device*"        |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Standby for *rack*                      | I     | **F3** in Links made this rack stand   |
+   |                                         |       | by for the linked rack                 |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Standby switched off                    | I     | **F3** in Links switched standby off   |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Standby: *rack* runs, automation waits  | I     | The partner is running, so this rack   |
+   |                                         |       | holds its automation back              |
+   +-----------------------------------------+-------+----------------------------------------+
+   | Standby: the partner rack is not        | W     | The partner was not seen for 15 s;     |
+   | reachable, taking over                  |       | this rack runs its automation          |
    +-----------------------------------------+-------+----------------------------------------+
 
 C.8 Setup utility and OS
@@ -393,7 +452,7 @@ C.8 Setup utility and OS
    +-------------------------------------+-------+--------------------------------------+
    | Setup saved - system restarted      | I     | **F5** or **ESC** saved the settings |
    +-------------------------------------+-------+--------------------------------------+
-   | OS update 5.12.7 started            | I     | The installer has begun              |
+   | OS update 5.13.1 started            | I     | The installer has begun              |
    +-------------------------------------+-------+--------------------------------------+
    | DS-8 OS *version* installed (was    | I     | The update is installed              |
    | *version*)                          |       |                                      |

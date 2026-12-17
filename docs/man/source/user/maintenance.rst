@@ -312,11 +312,11 @@ The BIOS setting **Fan idle floor** keeps the fans above idle and so adds to the
    Pulling the filter stops the fans, and the core will start to overheat. Be sure to refit the filter within a few minutes. In vacuum or in a hot room, do the job as quickly as you can, or switch the rack off first.
 
 1. Note the filter condition on the service display, or the colour of the **AIR FILTER** lamp.
-2. Pull the **AIR FILTER** cartridge. The fans stop, the lamp flashes red and the alarm sounds.
+2. Pull the **AIR FILTER** cartridge. The fans stop, the lamp flashes red, and the alarm list gains "No air filter in the service bay", which sounds the alarm unless **MAINT** is on.
 3. Press **CLEAN** to blow the filter clean, or **NEW** to fit a fresh element. Cleaning the filter restores it to its maximum, which drops 4 % with each cleaning (however, never below 60 %). Selecting **NEW** restores filter capacity to 100 %.
 4. Push the filter back in. The fans start again, and the service display shows FILTER IN with the new condition.
 
-**Result:** The **AIR FILTER** lamp is green, the alarm stops, and the event log records the cleaning or the new element.
+**Result:** The **AIR FILTER** lamp is green, and the event log records the cleaning or the new element. The filter alarm is over, but it stays in the alarm list, and sounds while **MAINT** is off, until you acknowledge it in :ref:`5.20 Alarms <os-alarms>`.
 
 Both **CLEAN** and **NEW** refuse to work while the filter is still in the rack and say PULL THE FILTER FIRST, which is the rack's way of reminding you that it is not a dishwasher.
 
@@ -372,7 +372,7 @@ If **BATT** answers UPS IS BYPASSED or NEEDS MAINS POWER, it has not started, an
 .. index::
    single: Maintenance mode
 
-**MAINT** is meant for the time you spend working on the rack. While it is on, the alarm stays silent, and writes from outside the rack to its ``Mode``, ``Lock``, ``Setting``, ``Index``, ``LineNumber`` and ``ClearMemory`` logic values are refused, so nothing on the network can switch the screen or the write protection while you work. Storage, processors and automation keep running as normal. The **MAINT** lamp and the amber lamp of the beacon flash for as long as maintenance mode is on, and the service display shows MAINT on its first page.
+**MAINT** is meant for the time you spend working on the rack. While it is on, the alarm stays silent, although the alarm list still records every alarm, and writes from outside the rack to its ``Mode``, ``Lock``, ``Setting``, ``Index``, ``LineNumber`` and ``ClearMemory`` logic values are refused, so nothing on the network can switch the screen or the write protection while you work. Storage, processors and automation keep running as normal. The **MAINT** lamp and the amber lamp of the beacon flash for as long as maintenance mode is on, and the service display shows MAINT on its first page.
 
 .. admonition:: CAUTION
    :class: warning

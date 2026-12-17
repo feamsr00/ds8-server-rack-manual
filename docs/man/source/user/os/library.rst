@@ -12,13 +12,13 @@ The Library holds sixteen finished control programs that you fill in with device
 -------------
 
 
-.. _figure-5-14:
+.. _figure-5-13:
 
 .. figure:: /images/os-library.png
    :alt: Program Library catalogue with Advanced airlock selected and a panel listing what to build for it
    :width: 100%
 
-   **Figure 5-14** The catalogue. Selecting a program shows what to build for it; for the airlock, that is two doors, an active vent, a gas sensor and two logic buttons, all on the rack's data network.
+   **Figure 5-13** The catalogue. Selecting a program shows what to build for it; for the airlock, that is two doors, an active vent, a gas sensor and two logic buttons, all on the rack's data network.
 
 The screen has two views: the catalogue of programs, and the list of your running tasks. In the catalogue, the panel below the list explains what to build for the selected program.
 
@@ -37,8 +37,9 @@ The screen has two views: the catalogue of programs, and the list of your runnin
    +----------------------------------+-----------------------------------------------------+
    | **UP** / **DN**                  | Select a program or task                            |
    +----------------------------------+-----------------------------------------------------+
-   | **F1** or **ENT**                | Installs the program as a task, or starts and stops |
-   |                                  | the task                                            |
+   | **F1**                           | Installs the program as a task (in the catalogue,   |
+   |                                  | **ENT** does the same), or starts and stops the     |
+   |                                  | task                                                |
    +----------------------------------+-----------------------------------------------------+
    | **F2**                           | Triggers the task: cycles an airlock task, and on   |
    |                                  | other tasks finds devices like **F3**               |
@@ -49,8 +50,14 @@ The screen has two views: the catalogue of programs, and the list of your runnin
    +----------------------------------+-----------------------------------------------------+
    | **<** / **>**, **INC** / **DEC** | Select and change a field                           |
    +----------------------------------+-----------------------------------------------------+
+   | **ENT** on a device              | Switches the device between this device only, every |
+   |                                  | device of its kind, and every device of its kind    |
+   |                                  | with the same name                                  |
+   +----------------------------------+-----------------------------------------------------+
 
 Find devices fills each empty role with the first matching device on the network, by name. A task that still lacks a required device shows "Missing:" followed by the role.
+
+A role that the task only reads, such as a sensor or a button, always stays one device, and a role marked "(all)" always means every device of its kind; **ENT** says so instead of switching. Naming devices with a labeller makes "the same name" useful: name the grow lights over each crop alike, for example, and give each crop its own greenhouse task and cycle.
 
 5.17.3 The sixteen programs
 ---------------------------
@@ -93,8 +100,9 @@ Find devices fills each empty role with the first matching device on the network
    |                   | and pressure                  | (wall cooler), (active vent   |                               |
    |                   |                               | on an air line)               |                               |
    +-------------------+-------------------------------+-------------------------------+-------------------------------+
-   | Greenhouse lights | Day and night cycle for grow  | All grow lights of one kind,  | 8 min light, 4 min dark, only |
-   |                   | lights                        | (daylight sensor)             | without sun: no               |
+   | Greenhouse lights | Day and night cycle for grow  | Grow lights: all of one kind, | 8 min light, 4 min dark, only |
+   |                   | lights                        | those with the same name, or  | without sun: no               |
+   |                   |                               | one; (daylight sensor)        |                               |
    +-------------------+-------------------------------+-------------------------------+-------------------------------+
    | Solar tracking    | Turns every panel of one kind | Daylight sensor, all solar    | Vertical mode 0, offset 0°,   |
    |                   | to the sun                    | panels of one kind            | every 2 s                     |
@@ -138,7 +146,7 @@ Find devices fills each empty role with the first matching device on the network
    |                   | bursts                        | pump or vent                  | below 40,000 kPa              |
    +-------------------+-------------------------------+-------------------------------+-------------------------------+
 
-The room-alarm and leak-alarm tasks report on :ref:`5.14 Dashboard <os-dashboard>` while active.
+The room-alarm and leak-alarm tasks put an alarm in the alarm list while active (see :ref:`5.20 Alarms <os-alarms>`), and the Dashboard's Alarms panel shows it.
 
 .. admonition:: WARNING
    :class: danger

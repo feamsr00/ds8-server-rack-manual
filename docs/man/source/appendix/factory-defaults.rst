@@ -176,14 +176,15 @@ The server settings are not touched by a factory reset, which works on one rack 
    +------------------------------------------------------+---------+
    | ``KeyRequired``                                      | On      |
    +------------------------------------------------------+---------+
-   | ``SharpScreens``, ``ScreenGlass``, ``LcdCharacter``, | On      |
-   | ``ScreenLight``                                      |         |
+   | ``SharpScreens``                                     | On      |
+   +------------------------------------------------------+---------+
+   | ``FollowSwitchboards``                               | On      |
    +------------------------------------------------------+---------+
 
 B.5 Other state after a factory reset
 -------------------------------------
 
-Besides the controls and settings above, a factory reset leaves the rack in the following state. Drives and their contents, the chips, the cables, and all automation are kept.
+Besides the controls and settings above, a factory reset leaves the rack in the following state. Drives and their contents, the chips, the cables, the modules, all automation, the alarm list, the processors' memory windows and the standby and alarm-forwarding settings of Links are kept.
 
 .. _table-b-5:
 

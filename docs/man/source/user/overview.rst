@@ -10,9 +10,9 @@ The DS-8 Server Rack is a full-height equipment cabinet that stores data, runs u
 ---------------
 
 
-The rack combines three things that a Stationeers base normally keeps in separate boxes. It is a data store, holding eight hot-swap data drives that together give 4,096 memory cells by default. It is a processor housing, with twelve IC10 sockets that all share one set of pins and one view of the base. And it is an automation controller, running rules, scenes, ready-made control programs, print queues and a data logger inside the rack itself, with no chip required.
+The rack combines three things that a Stationeers base normally keeps in separate boxes. It is a data store, holding eight hot-swap data drives that together give 4,096 memory cells by default. It is a processor housing, with twelve IC10 sockets that all share one set of pins and one view of the base. And it is an automation controller, running rules, scenes, sequences, ready-made control programs, print queues and a data logger inside the rack itself, with no chip required, and keeping every alarm in one list. Four module bays at the back take modules that speed up its processors or link it to other racks, by cable or by radio.
 
-You operate it from a front panel of 157 clickable controls and from DS-8 OS, a small operating system with thirteen programs that runs on the rack's monitor. Everything the rack reads or controls lives on its data network, so the data cable you connect decides what it can see. Think of it as a programmable logic controller with a filing cabinet bolted on and a mild sense of humour: the event log tells the occasional joke.
+You operate it from a front panel of 157 clickable controls and from DS-8 OS, a small operating system with sixteen programs that runs on the rack's monitor. Everything the rack reads or controls lives on its data network, so the data cable you connect decides what it can see. Think of it as a programmable logic controller with a filing cabinet bolted on and a mild sense of humour: the event log tells the occasional joke.
 
 1.2 How the parts fit together
 ------------------------------
@@ -32,7 +32,7 @@ The drives become memory through the patch field, a row of cables that connects 
 --------------------------------
 
 
-The mod adds four items. All of them are printed or built in the usual way; the rack itself is built from its kit like any other kit structure. The prefab hash in the table is the value ``HASH()`` returns in IC10, which is what batch instructions use to address every rack on a network at once.
+The mod adds seven items. All of them are printed or built in the usual way; the rack itself is built from its kit like any other kit structure. The prefab hash in the table is the value ``HASH()`` returns in IC10, which is what batch instructions use to address every rack on a network at once.
 
 .. _figure-1-2:
 
@@ -45,22 +45,40 @@ The mod adds four items. All of them are printed or built in the usual way; the 
 .. _table-1-1:
 
 .. table:: **Table 1-1** Components
+   :widths: 20 34 14 32
 
-   +----------------------+--------------------------+-------------+-------------------------------+
-   | Item                 | Prefab name              | Prefab hash | Description                   |
-   +======================+==========================+=============+===============================+
-   | DS-8 Server Rack kit | ``ItemKitDS8ServerRack`` | 1688145037  | Builds the rack               |
-   +----------------------+--------------------------+-------------+-------------------------------+
-   | DS-8 Server Rack     | ``StructureServerRack``  | 1549423555  | The cabinet itself            |
-   +----------------------+--------------------------+-------------+-------------------------------+
-   | Data drive           | ``ItemServerDrive``      | -1344622005 | 512 memory cells, eight       |
-   |                      |                          |             | program slots, an automation  |
-   |                      |                          |             | backup and a patch-field      |
-   |                      |                          |             | backup                        |
-   +----------------------+--------------------------+-------------+-------------------------------+
-   | Rack key             | ``ItemDS8RackKey``       | -305833913  | Turns the **LOCK** key switch |
-   |                      |                          |             | when held in hand             |
-   +----------------------+--------------------------+-------------+-------------------------------+
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | Item                 | Prefab name                  | Prefab hash | Description                   |
+   +======================+==============================+=============+===============================+
+   | DS-8 Server Rack kit | ``ItemKitDS8ServerRack``     | 1688145037  | Builds the rack               |
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | DS-8 Server Rack     | ``StructureServerRack``      | 1549423555  | The cabinet itself            |
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | Data drive           | ``ItemServerDrive``          | -1344622005 | 512 memory cells, eight       |
+   |                      |                              |             | program slots, an automation  |
+   |                      |                              |             | backup and a patch-field      |
+   |                      |                              |             | backup                        |
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | Rack key             | ``ItemDS8RackKey``           | -305833913  | Turns the **LOCK** key switch |
+   |                      |                              |             | when held in hand             |
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | CPX-1 coprocessor    | ``ItemDS8ModuleCoprocessor`` | 717451398   | Adds the base clock once more |
+   |                      |                              |             | to every processor            |
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | NET-1 network link   | ``ItemDS8ModuleNetwork``     | -1938137761 | Links racks on the same data  |
+   |                      |                              |             | network                       |
+   +----------------------+------------------------------+-------------+-------------------------------+
+   | RF-1 radio link      | ``ItemDS8ModuleRadio``       | 452228490   | Links racks up to 3 km apart  |
+   |                      |                              |             | by radio                      |
+   +----------------------+------------------------------+-------------+-------------------------------+
+
+.. _figure-1-3:
+
+.. figure:: /images/modules.png
+   :alt: The mod's own icons for the three modules: CPX-1 with a blue stripe and a chip symbol, NET-1 with a green stripe and a network symbol, RF-1 with an orange stripe and an antenna symbol
+   :width: 100%
+
+   **Figure 1-3** The three modules: CPX-1 coprocessor, NET-1 network link and RF-1 radio link, with their colour stripes.
 
 This manual does not list printing costs; the printer will happily tell you what it wants.
 
@@ -68,7 +86,7 @@ This manual does not list printing costs; the printer will happily tell you what
 -------------------
 
 
-The rack has 22 slots, and each slot accepts only the item type shown below. Drive bays 1–4 hang on drive bus A and bays 5–8 on bus B, which matters when you switch a bus off to save power.
+The rack has 26 slots, and each slot accepts only the item type shown below. Drive bays 1–4 hang on drive bus A and bays 5–8 on bus B, which matters when you switch a bus off to save power.
 
 .. _table-1-2:
 
@@ -92,6 +110,10 @@ The rack has 22 slots, and each slot accepts only the item type shown below. Dri
    | 22    | One battery cell                   | Battery compartment behind the **LOAD** |
    |       |                                    | and **BATT** lamps on the UPS panel     |
    +-------+------------------------------------+-----------------------------------------+
+   | 23–26 | CPX-1, NET-1 and RF-1 modules      | Module bays 1–4, side by side near the  |
+   |       |                                    | bottom of the rear, below the expansion |
+   |       |                                    | chassis                                 |
+   +-------+------------------------------------+-----------------------------------------+
 
 Where each of these sits on the cabinet is shown in :ref:`4 Controls and indicators <ch-controls>`, and the order in which to fit them is in :ref:`3 Installation and commissioning <ch-installation>`.
 
@@ -110,5 +132,9 @@ The rack is general enough to do many jobs. These are the ones it does particula
 **Cycling an airlock.** The library's advanced airlock program cycles a two-door airlock on a button press, using a vent and a gas sensor you assign to it. See :ref:`5.17 Library <os-library>`.
 
 **Keeping the printers busy.** Print jobs queue items on any printer on the network, so a long shopping list runs while you are elsewhere. See :ref:`5.18 Jobs <os-jobs>`.
+
+**Carrying out a procedure step by step.** A sequence opens a valve, waits until a tank is full, closes it again and reports back, with no chip and no code. See :ref:`5.19 Sequences <os-sequences>`.
+
+**Keeping a spare rack ready.** Two racks linked by NET-1 or RF-1 modules show each other's alarms and back up each other's drives, and one can stand by to take over the automation if the other goes quiet. See :ref:`5.21 Links <os-links>`.
 
 **Running many IC10 programs in one place.** Twelve sockets, a debugger with breakpoints, a small on-rack code editor and program storage on the drives make the rack a comfortable home for a base's control code. See :ref:`5.13 CPU <os-cpu>`.

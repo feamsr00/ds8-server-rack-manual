@@ -4,7 +4,7 @@
 project = 'DS-8 Server Rack'
 copyright = '2026, feamsr00'
 author = 'feamsr00'
-version = release = '5.12.7'
+version = release = '5.13.1'
 
 extensions = []
 exclude_patterns = []

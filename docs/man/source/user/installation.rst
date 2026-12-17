@@ -31,14 +31,14 @@ A working rack needs a little more than most structures, mainly because it refus
    |                                  | its own data network                                |
    +----------------------------------+-----------------------------------------------------+
    | A system board (any motherboard) | The rack will not start without one, and nothing in |
-   |                                  | mod version 5.12.7 fits one for you                 |
+   |                                  | mod version 5.13.1 fits one for you                 |
    +----------------------------------+-----------------------------------------------------+
    | At least one data drive          | Without a drive the rack has no memory to offer     |
    +----------------------------------+-----------------------------------------------------+
 
 A battery cell, IC10 chips and a rack key are optional. The battery extends the UPS runtime, the chips give you programs, and the key lets you lock the front panel.
 
-The Workshop page says that new racks come with a system board fitted, but in version 5.12.7 they arrive without one, so bring a motherboard of your own. Any motherboard will do.
+The Workshop page says that new racks come with a system board fitted, but in version 5.13.1 they still arrive without one, so bring a motherboard of your own. Any motherboard will do.
 
 3.2 Ambient conditions and cooling
 ----------------------------------
@@ -100,7 +100,7 @@ Three temperatures govern what happens as the core warms up. The warning level i
    single: UPS
    single: Power draw
 
-The rack draws a base load whenever it runs, and adds to it for fans, drives, traffic, processors and battery charging. The figures below are the defaults; most can be changed with server settings (see :ref:`7 Configuration <ch-configuration>`).
+The rack draws a base load whenever it runs, and adds to it for fans, drives, traffic, processors, modules and battery charging. The figures below are the defaults; most can be changed with server settings (see :ref:`7 Configuration <ch-configuration>`).
 
 .. _table-3-3:
 
@@ -126,11 +126,14 @@ The rack draws a base load whenever it runs, and adds to it for fans, drives, tr
    |                         |                                   | **TURBO** and scaled by the BIOS       |
    |                         |                                   | multiplier                             |
    +-------------------------+-----------------------------------+----------------------------------------+
+   | Modules                 | CPX-1 25 W, NET-1 4 W, RF-1 15 W  | Each module fitted, only while storage |
+   |                         |                                   | is online (see :ref:`3.8 <sec-3-8>`)   |
+   +-------------------------+-----------------------------------+----------------------------------------+
    | UPS charging            | 100 W × **CHARGE** setting        | 25, 50, 100, 150 or 200 %, and only    |
    |                         |                                   | while charging                         |
    +-------------------------+-----------------------------------+----------------------------------------+
 
-Drives, processors and traffic only count while storage is online. As a worked example, a rack with eight idle drives and its fans on Auto at 35 °C draws 60 + 15 + 8 × 35 = 355 W. Switch the **ECO** DIP on and the same rack draws 60 + 15 + 8 × 14 = 187 W.
+Drives, processors, traffic and modules only count while storage is online. As a worked example, a rack with eight idle drives and its fans on Auto at 35 °C draws 60 + 15 + 8 × 35 = 355 W. Switch the **ECO** DIP on and the same rack draws 60 + 15 + 8 × 14 = 187 W.
 
 The built-in UPS stores 40 kJ (server setting ``UpsCapacityKJ``; a value of 0 removes the UPS entirely). It takes over the moment mains fails, unless **BYPASS** is on or the battery is being reconditioned, and it keeps the rack running until its charge falls to the reserve set with the **CUT** slider (0–40 %).
 
@@ -154,7 +157,7 @@ The built-in UPS stores 40 kJ (server setting ``UpsCapacityKJ``; a value of 0 re
 The rack has two connections and one switch that matter for wiring.
 
 - **Power cable:** This feeds the rack through **MAIN POWER**, the rocker at the bottom left of the front panel in its yellow frame. **MAIN POWER** is the rack's ordinary on/off switch.
-- **Data cable:** This decides what the rack can see. Its programs, rules, library tasks, print jobs, logger and dashboard reach only devices on this data network, together with any devices the game's network bridges add to it.
+- **Data cable:** This decides what the rack can see. Its programs, rules, library tasks, sequences, print jobs, logger and dashboard reach only devices on this data network, together with any devices the game's network bridges add to it. With the Modular Switchboards mod, devices behind its switchboard cabinets count as well, unless the server setting ``FollowSwitchboards`` is off.
 - **Drive buses:** **BUS A** (bays 1–4) and **BUS B** (bays 5–8) sit next to **MAIN POWER**. Both start switched on; switching one off takes its four bays offline and saves their power.
 - **Lua chips:** With the StationeersLua mod installed, Lua chips run in the rack's sockets alongside IC10 chips.
 
@@ -202,3 +205,47 @@ With the rack running, these are the usual next steps.
 - Give the processors their devices by selecting each device in :ref:`5.12 Network <os-network>` and pressing 0–5 for pins d0–d5.
 - Fit a battery cell in the battery compartment for a longer UPS runtime.
 - Write-protect the banks that hold anything you want to keep, and read :ref:`2 Safety <ch-safety>` before trusting the rack with an airlock.
+- Fit modules in the module bays at the back if you want faster processors or a link to another rack (see :ref:`3.8 <sec-3-8>`).
+
+.. _sec-3-8:
+
+3.8 Modules
+-----------
+
+.. index::
+   single: Modules
+   single: CPX-1
+   single: NET-1
+   single: RF-1
+
+The rack has four module bays, side by side near the bottom of its back, below the expansion chassis. Each takes one of three modules, which are items like the data drives; :ref:`Figure 1-3 <figure-1-3>` shows them. The bays hold any mix of modules, and the rack notices a module going in or coming out within a moment.
+
+.. _table-3-4:
+
+.. table:: **Table 3-4** Modules
+
+   +---------------------------+-------+-----------------------------------------------------------+
+   | Module                    | Draw  | What it does                                              |
+   +===========================+=======+===========================================================+
+   | CPX-1 coprocessor (blue)  | 25 W  | Adds the processor clock once more: one CPX-1 doubles the |
+   |                           |       | lines every processor runs per tick, two triple them, and |
+   |                           |       | four multiply them by five. The processors themselves     |
+   |                           |       | draw no more for it                                       |
+   +---------------------------+-------+-----------------------------------------------------------+
+   | NET-1 network link        | 4 W   | Links the rack to every other DS-8 rack with a NET-1 on   |
+   | (green)                   |       | the same data network                                     |
+   +---------------------------+-------+-----------------------------------------------------------+
+   | RF-1 radio link (orange)  | 15 W  | Links the rack by radio to every running DS-8 rack with   |
+   |                           |       | an RF-1 within 3 km                                       |
+   +---------------------------+-------+-----------------------------------------------------------+
+
+A module draws power only while the rack's storage is online, and links to other racks are made only then. What linked racks can do for each other is described in :ref:`5.21 Links <os-links>`, which also shows each bay's module and its state. Each bay has a lamp that shows whether its module is working (see :ref:`4.12 <sec-4-12>`).
+
+**Requirements:** You need the module and access to the back of the rack.
+
+1. Hold the module in your hand.
+2. Put it into a free module bay at the back of the rack.
+3. For a NET-1, make sure the rack's data cable is connected.
+
+**Result:** The module's lamp lights green once the rack runs, and Links shows the module in its bay: "clock x2" for a single CPX-1, "cable ok" for a NET-1, "on air" for an RF-1.
+

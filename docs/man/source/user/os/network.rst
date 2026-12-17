@@ -15,12 +15,18 @@ Network lists every device on the rack's data network and is where you give the 
 .. _figure-5-9:
 
 .. figure:: /images/os-network.png
-   :alt: Network Devices listing 28 devices with name, type, reference ID and pin, and a hint about pins d0 to d5 and F1
+   :alt: Network Devices listing 28 devices with name, type, reference ID, port, pin and cell, and a two-line key summary under the list
    :width: 100%
 
-   **Figure 5-9** 28 devices on this rack's network. The note under the list explains the pins, and says where **F1** will store an ID: at the editor cursor, 0000 here.
+   **Figure 5-9** 28 devices on this rack's network, none of them on an I/O port yet. The note under the list sums up the keys, and says where **ENT** will store an ID: in cell 0000 here.
 
-The header gives the number of devices the rack can see. Each row then shows a device's number, name, type and reference ID, and a Pin column: d\ *n* when the device is a processor pin, or P\ *n* when it only sits on I/O port *n*. Devices reached through a data bridge are marked as such, and with no data cable connected the list simply says so.
+The header gives the number of devices the rack can see. Each row then shows a device's number, name, type and reference ID, and three columns that say how programs can reach it:
+
+- **Port:** The I/O port the device is on, 1–32.
+- **Pin:** The processor pin, d0–d5, whose cable is plugged into that port.
+- **Cell:** The first memory cell in the data banks that holds the device's ID. The rack looks for it once a second while Network is on the screen.
+
+Devices reached through a data bridge, or behind a Modular Switchboards cabinet, are marked as such, and with no data cable connected the list simply says so.
 
 5.12.2 Keys
 -----------
@@ -38,19 +44,29 @@ The header gives the number of devices the rack can see. Each row then shows a d
    | **0**–**5**                                 | Make the selected device pin d0–d5 for every        |
    |                                             | processor                                           |
    +---------------------------------------------+-----------------------------------------------------+
-   | **F1** or **ENT**                           | Stores the device's reference ID in the memory cell |
-   |                                             | at the editor cursor                                |
+   | **<** / **>**                               | Move the cell where **ENT** stores an ID, by one or |
+   |                                             | by ten with the modifier. It is the editor cursor   |
+   +---------------------------------------------+-----------------------------------------------------+
+   | **F1** or **ENT**                           | Stores the device's reference ID in that cell; asks |
+   |                                             | first if the cell already holds another number      |
    +---------------------------------------------+-----------------------------------------------------+
    | **F2**                                      | Puts the device on the selected logger channel (see |
    |                                             | :ref:`5.11 Logger <os-logger>`)                     |
    +---------------------------------------------+-----------------------------------------------------+
-   | **F3**                                      | Moves the device to the next I/O port, 1–32         |
+   | **F3**                                      | Moves the device to the next free I/O port; with    |
+   |                                             | the modifier, to the previous one                   |
    +---------------------------------------------+-----------------------------------------------------+
-   | **F4**                                      | Clears every I/O port                               |
+   | **DEL**                                     | Takes the device off its I/O port, after asking     |
+   |                                             | first                                               |
    +---------------------------------------------+-----------------------------------------------------+
-   | **F5**                                      | Saves the pins, I/O ports and logger devices to the |
-   |                                             | drive in the selected bay; with the modifier, loads |
-   |                                             | them back                                           |
+   | **CLR**                                     | Clears every I/O port, after asking first; the pins |
+   |                                             | keep their cables                                   |
+   +---------------------------------------------+-----------------------------------------------------+
+   | **F4**                                      | Saves the pins, I/O ports and logger devices to the |
+   |                                             | drive in the selected bay                           |
+   +---------------------------------------------+-----------------------------------------------------+
+   | **F5**                                      | Loads them back from the drive, after asking first. |
+   |                                             | Refused while the patch field is locked             |
    +---------------------------------------------+-----------------------------------------------------+
 
 5.12.3 Pins and I/O ports
@@ -82,9 +98,10 @@ A device occupies one port at a time, so giving it a new port or pin removes it 
 .. index::
    single: Storing a device ID in memory
 
-**Requirements:** The editor cursor must point at a writable cell.
+**Requirements:** The cell must be writable: in a served bank that is not write-protected.
 
 1. Select the device with **UP** and **DN**.
-2. Press **F1**.
+2. Choose the cell with **<** and **>**; the note under the list shows it.
+3. Press **ENT**. If the cell already holds another number, confirm that you want to overwrite it.
 
-**Result:** The device's reference ID is written to the cell at the editor cursor, where a program can pick it up and use it with ``ld`` and ``sd``.
+**Result:** The device's reference ID is written to the cell, where a program can pick it up and use it with ``ld`` and ``sd``. The Cell column shows the cell from then on.

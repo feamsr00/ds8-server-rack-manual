@@ -1,14 +1,14 @@
 DS-8 Server Rack System Manual
 ==============================
 
-*Edition 11/2026, for mod version 5.12.7. A community manual maintained by Raven; see* :ref:`About this manual <about>`.
+*Edition 12/2026, for mod version 5.13.1. A community manual maintained by Raven; see* :ref:`About this manual <about>`.
 
 .. image:: /images/icons.png
    :alt: The mod's own icons: the DS-8 Server Rack, a data drive and the rack key
    :width: 55%
    :align: center
 
-The DS-8 Server Rack is a full-height cabinet that stores data, runs up to twelve IC10 programs, and automates a base without a line of code. It holds eight hot-swap data drives with 4,096 memory cells between them by default, twelve processor sockets, a system board and a backup battery, and you operate it from a front panel of 157 controls and a small operating system with thirteen programs.
+The DS-8 Server Rack is a full-height cabinet that stores data, runs up to twelve IC10 programs, and automates a base without a line of code. It holds eight hot-swap data drives with 4,096 memory cells between them by default, twelve processor sockets, four module bays, a system board and a backup battery, and you operate it from a front panel of 157 controls and a small operating system with sixteen programs.
 
 .. admonition:: WARNING
    :class: danger
@@ -29,7 +29,13 @@ The DS-8 Server Rack is a full-height cabinet that stores data, runs up to twelv
 +-----------------------------------------------------+--------------------------------------------------------+
 | Automate the base without writing code              | :ref:`5.15 Rules <os-rules>`,                          |
 |                                                     | :ref:`5.16 Scenes <os-scenes>`,                        |
-|                                                     | :ref:`5.17 Library <os-library>`                       |
+|                                                     | :ref:`5.17 Library <os-library>`,                      |
+|                                                     | :ref:`5.19 Sequences <os-sequences>`                   |
++-----------------------------------------------------+--------------------------------------------------------+
+| Find out why the alarm sounds, and silence it       | :ref:`5.20 Alarms <os-alarms>`                         |
++-----------------------------------------------------+--------------------------------------------------------+
+| Link two racks, or let one stand in for another     | :ref:`3.8 Modules <sec-3-8>`,                          |
+|                                                     | :ref:`5.21 Links <os-links>`                           |
 +-----------------------------------------------------+--------------------------------------------------------+
 | Protect or back up my data                          | :ref:`6.5 Write protection <sec-6-5>`,                 |
 |                                                     | :ref:`6.6 Backups <sec-6-6>`                           |
@@ -55,7 +61,7 @@ The DS-8 Server Rack is a full-height cabinet that stores data, runs up to twelv
 | Run it on a server or alongside other mods          | :ref:`13 Multiplayer, saves and mods <ch-multiplayer>` |
 +-----------------------------------------------------+--------------------------------------------------------+
 
-This manual describes the rack as built by mod version 5.12.7. The User Manual, chapters 1 to 10, is for everyone who installs, operates and maintains a rack. The Developer Manual, chapters 11 to 13, is for those who program it, connect other devices to it, or run the server it lives on. The appendices collect the data, defaults and messages you will want to look up rather than read.
+This manual describes the rack as built by mod version 5.13.1. The User Manual, chapters 1 to 10, is for everyone who installs, operates and maintains a rack. The Developer Manual, chapters 11 to 13, is for those who program it, connect other devices to it, or run the server it lives on. The appendices collect the data, defaults and messages you will want to look up rather than read.
 
 .. toctree::
    :caption: User Manual

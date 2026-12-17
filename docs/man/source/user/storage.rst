@@ -138,7 +138,7 @@ Separately, the **MEM WR** switch decides whether the rack's own processors may 
 .. admonition:: NOTICE
    :class: note
 
-   A single ``clr`` from a program that points a pin at the rack, a ``clrd`` with the rack's ID, or a write of 1 to ``ClearMemory``, formats every bank that is not write-protected, all at once. Protect the banks you care about. See also :ref:`2 Safety <ch-safety>`.
+   A single ``clr`` from a program that points a pin at the rack, a ``clrd`` with the rack's ID, or a write of 1 to ``ClearMemory``, formats every bank that is not write-protected, all at once. The one exception is a rack processor with a memory window, whose ``clr`` clears only its window (see :ref:`11.5.1 <sec-11-5-1>`). Protect the banks you care about. See also :ref:`2 Safety <ch-safety>`.
 
 .. _sec-6-6:
 
@@ -157,13 +157,14 @@ Besides its cells and programs, each drive can hold two backups.
    +-------------+----------------------------------------+----------------------------------------+
    | Backup      | What it holds                          | Made from                              |
    +=============+========================================+========================================+
-   | Automation  | Every rule, scene and library task     | **F5** in :ref:`5.15 Rules <os-rules>` |
+   | Automation  | Every rule, scene, library task,       | **F5** in :ref:`5.15 Rules <os-rules>` |
+   |             | sequence and dashboard tile            |                                        |
    +-------------+----------------------------------------+----------------------------------------+
-   | Patch field | The pin patches, the I/O ports and the | **F5** in                              |
+   | Patch field | The pin patches, the I/O ports and the | **F4** in                              |
    |             | logger devices                         | :ref:`5.12 Network <os-network>`       |
    +-------------+----------------------------------------+----------------------------------------+
 
-To copy a whole drive, programs and backups included, use **F3** in Disks.
+To copy a whole drive, programs and backups included, use **F3** in Disks; to copy it onto a drive in a linked rack, use **F4** in :ref:`5.21 Links <os-links>`.
 
 6.6.1 Backing up the automation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -176,7 +177,7 @@ To copy a whole drive, programs and backups included, use **F3** in Disks.
 1. Open Rules.
 2. Press **F5**.
 
-**Result:** All rules, scenes and library tasks are saved to the drive, and the event log names the drive's serial number. To load them back, select the bay holding the drive, open Rules, and press **F5** while holding the modifier.
+**Result:** All rules, scenes, library tasks, sequences and dashboard tiles are saved to the drive, together with the alarm priorities you have changed, and the event log names the drive's serial number. To load them back, select the bay holding the drive, open Rules, and press **F5** while holding the modifier.
 
 6.6.2 Backing up the patch field
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -187,6 +188,6 @@ To copy a whole drive, programs and backups included, use **F3** in Disks.
 **Requirements:** A drive must be in the selected bay.
 
 1. Open Network.
-2. Press **F5**.
+2. Press **F4**.
 
-**Result:** The pin patches, I/O ports and logger devices are saved to the drive. Holding the modifier while pressing **F5** loads them back, keeping only the devices that are still on the network.
+**Result:** The pin patches, I/O ports and logger devices are saved to the drive. **F5** loads them back after asking first, keeping only the devices that are still on the network.

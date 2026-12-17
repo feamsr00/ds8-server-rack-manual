@@ -55,3 +55,18 @@ D.2 Revision history
    |          |         | that ``clrd`` with the rack's ID        |
    |          |         | formats the banks just like ``clr``     |
    +----------+---------+-----------------------------------------+
+   | 6        | 12/2026 | Updated for mod version 5.13.1. New     |
+   |          |         | sections on modules (3.8), Sequences    |
+   |          |         | (5.19), Alarms (5.20), Links (5.21),    |
+   |          |         | memory windows (5.13.7 and 11.5.1), Lua |
+   |          |         | chips and dashboard tiles. Updated: the |
+   |          |         | alarm, which now follows the alarm      |
+   |          |         | list, the Network keys, the printed     |
+   |          |         | symbols and new lamps on the panel,     |
+   |          |         | power draw, server settings, the event  |
+   |          |         | messages and the safety notices on      |
+   |          |         | standby and muting. New screenshots of  |
+   |          |         | CPU, Network and the switch strip; the  |
+   |          |         | Dashboard picture was removed until a   |
+   |          |         | new one is taken                        |
+   +----------+---------+-----------------------------------------+

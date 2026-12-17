@@ -6,7 +6,7 @@
 .. index::
    single: Controls and indicators
 
-Every switch, knob, key and lamp on the front of the cabinet is described in this chapter, area by area from the top down. All 157 controls are real controls that you click, and pointing at any of them shows its name and its current setting. The service bay and the expansion chassis at the back are covered in :ref:`8 Maintenance <ch-maintenance>` and :ref:`11 Programming (IC10) <ch-programming>`.
+Every switch, knob, key and lamp on the front of the cabinet is described in this chapter, area by area from the top down. All 157 controls are real controls that you click, and pointing at any of them shows its name and its current setting. The service bay, the expansion chassis and the module bays at the back are covered in :ref:`8 Maintenance <ch-maintenance>`, :ref:`11 Programming (IC10) <ch-programming>` and :ref:`3.8 Modules <sec-3-8>`.
 
 4.1 Front panel overview
 ------------------------
@@ -84,10 +84,10 @@ The switch strip holds the panel's on/off preferences, two knobs for the screen,
 .. _figure-4-3:
 
 .. figure:: /images/switch-strip.png
-   :alt: The switch strip with eight toggles, THEME, SAMPLE and RESET, and below it the control row from LOCK to the three sliders
+   :alt: The switch strip close up: eight toggles from DISP to HOLD, each with a printed symbol above it, and the THEME and SAMPLE knobs
    :width: 100%
 
-   **Figure 4-3** From the top: the lower patch-field row, the switch strip with the status lamps at the right, and the control row with **FORMAT** under its red guard.
+   **Figure 4-3** The left part of the switch strip: the eight toggles with their printed symbols, and the **THEME** and **SAMPLE** knobs. **RESET** and the status lamps follow to the right.
 
 .. index::
    single: DISP
@@ -101,6 +101,8 @@ The switch strip holds the panel's on/off preferences, two knobs for the screen,
    single: SAMPLE
    single: RESET
 
+Printed symbols help you find your way. Above the toggles are a monitor (**DISP**), a small display (**LCD**), a lamp (**LAMP**), a bell (**ALRM**), a speaker (**BEEP**), an antenna (**REM**), a thermometer (**C/K**) and a pause sign (**HOLD**). The five status lamps carry symbols instead of letters: a lightning bolt for **PWR**, a network for **NET**, arrows for **ACT**, a thermometer for **TMP** and a warning sign for **ERR**. Elsewhere on the panel, a padlock marks **WP**, and a bug, a chip, a lightning bolt and a plug mark **DEBUG**, **MEM WR**, **TURBO** and **I/O** on the processor unit. Several button caps carry a symbol too, such as the crossed-out speaker on **MUTE** and the bulb on **LAMP**.
+
 .. _table-4-2:
 
 .. table:: **Table 4-2** Switch strip
@@ -112,9 +114,10 @@ The switch strip holds the panel's on/off preferences, two knobs for the screen,
    +-------------------------+--------+------------------------+---------+-------------------------+
    | **LCD**                 | Toggle | Off, on                | On      | Status display power    |
    +-------------------------+--------+------------------------+---------+-------------------------+
-   | **LAMP**                | Toggle | Off, on                | On      | Panel lamps; off        |
-   |                         |        |                        |         | darkens every lamp on   |
-   |                         |        |                        |         | the cabinet             |
+   | **LAMP**                | Toggle | Off, on                | On      | Panel lamps and the     |
+   |                         |        |                        |         | work light; off darkens |
+   |                         |        |                        |         | every lamp on the       |
+   |                         |        |                        |         | cabinet                 |
    +-------------------------+--------+------------------------+---------+-------------------------+
    | **ALRM**                | Toggle | Off, on                | On      | Arms the alarm          |
    +-------------------------+--------+------------------------+---------+-------------------------+
@@ -142,7 +145,8 @@ The switch strip holds the panel's on/off preferences, two knobs for the screen,
    |                         |        |                        |         | power loss or an        |
    |                         |        |                        |         | overheat                |
    +-------------------------+--------+------------------------+---------+-------------------------+
-   | **PWR NET ACT TMP ERR** | Lamps  | —                      | —       | Status lamps (see       |
+   | **PWR NET ACT TMP ERR** | Lamps  | —                      | —       | Status lamps, marked    |
+   |                         |        |                        |         | with symbols (see       |
    |                         |        |                        |         | :ref:`4.12 <sec-4-12>`) |
    +-------------------------+--------+------------------------+---------+-------------------------+
 
@@ -198,8 +202,10 @@ The control row carries the controls you are most likely to reach for during nor
    |                |                |                         |          | cursor's bank; always   |
    |                |                |                         |          | asks first              |
    +----------------+----------------+-------------------------+----------+-------------------------+
-   | **MUTE**       | Button         | —                       | —        | Silences the alarm      |
-   |                |                |                         |          | until its cause clears  |
+   | **MUTE**       | Button         | —                       | —        | Silences the alarm;     |
+   |                |                |                         |          | with the modifier,      |
+   |                |                |                         |          | opens Alarms (see       |
+   |                |                |                         |          | :ref:`4.13 <sec-4-13>`) |
    +----------------+----------------+-------------------------+----------+-------------------------+
    | **LAMP**       | Button         | —                       | —        | Lamp test: lights every |
    |                |                |                         |          | lamp at once            |
@@ -547,18 +553,18 @@ The cabinet is generous with lamps, and between them they tell you most of what 
    +-------------------------+--------------------------------------+-----------------------------------------+
    | Beacon, green           | Top left                             | Running and online, with nothing red    |
    +-------------------------+--------------------------------------+-----------------------------------------+
-   | **PWR**                 | Switch strip, right                  | Green on mains; flashing amber on       |
-   |                         |                                      | battery                                 |
+   | **PWR** (lightning      | Switch strip, right                  | Green on mains; flashing amber on       |
+   | bolt)                   |                                      | battery                                 |
    +-------------------------+--------------------------------------+-----------------------------------------+
-   | **NET**                 | Switch strip, right                  | Green with a data cable connected       |
+   | **NET** (network)       | Switch strip, right                  | Green with a data cable connected       |
    +-------------------------+--------------------------------------+-----------------------------------------+
-   | **ACT**                 | Switch strip, right                  | Blue flicker on memory traffic          |
+   | **ACT** (arrows)        | Switch strip, right                  | Blue flicker on memory traffic          |
    +-------------------------+--------------------------------------+-----------------------------------------+
-   | **TMP**                 | Switch strip, right                  | Amber at or above the alarm             |
+   | **TMP** (thermometer)   | Switch strip, right                  | Amber at or above the alarm             |
    |                         |                                      | temperature; flashing red when          |
    |                         |                                      | overheated                              |
    +-------------------------+--------------------------------------+-----------------------------------------+
-   | **ERR**                 | Switch strip, right                  | Red when overheated or for 1.5 s after  |
+   | **ERR** (warning sign)  | Switch strip, right                  | Red when overheated or for 1.5 s after  |
    |                         |                                      | a failed memory access; flashing with   |
    |                         |                                      | no system board                         |
    +-------------------------+--------------------------------------+-----------------------------------------+
@@ -579,6 +585,12 @@ The cabinet is generous with lamps, and between them they tell you most of what 
    |                         |                                      | fitted but its cable pulled; red with   |
    |                         |                                      | storage offline                         |
    +-------------------------+--------------------------------------+-----------------------------------------+
+   | Bay rings               | Around each bay button               | Green while the rack runs and the bay   |
+   |                         |                                      | is online with a drive fitted           |
+   +-------------------------+--------------------------------------+-----------------------------------------+
+   | Bay light pipes         | Each drive bay                       | Flicker green while the drive is read   |
+   |                         |                                      | or written                              |
+   +-------------------------+--------------------------------------+-----------------------------------------+
    | **BATT** row            | UPS panel                            | UPS charge in fifths: green, amber on   |
    |                         |                                      | battery or with **BYPASS** on, red      |
    |                         |                                      | below 25 %                              |
@@ -592,8 +604,19 @@ The cabinet is generous with lamps, and between them they tell you most of what 
    +-------------------------+--------------------------------------+-----------------------------------------+
    | **BUS A**, **BUS B**    | Bottom row                           | Green when on, red when off             |
    +-------------------------+--------------------------------------+-----------------------------------------+
+   | Module lamps            | Each module bay, at the rear         | Steady green with a module fitted;      |
+   |                         |                                      | flickering green while the module works |
+   |                         |                                      | (CPX-1: a processor runs; NET-1 and     |
+   |                         |                                      | RF-1: a rack is linked); flashing amber |
+   |                         |                                      | on a NET-1 without a data cable. Dark   |
+   |                         |                                      | while the rack is not running           |
+   +-------------------------+--------------------------------------+-----------------------------------------+
+
+While the rack is switched on and **LAMP** is on, a work light at the top of the front panel lights the controls in a warm white.
 
 The lamps on the processor sockets are described in :ref:`11 Programming (IC10) <ch-programming>`, and the service bay's lamps in :ref:`8 Maintenance <ch-maintenance>`.
+
+.. _sec-4-13:
 
 4.13 The alarm
 --------------
@@ -601,6 +624,6 @@ The lamps on the processor sockets are described in :ref:`11 Programming (IC10) 
 .. index::
    single: Alarm
 
-The alarm uses the beacon, the beeper and an entry in the event log. It sounds while the **ALRM** switch is on and the rack is overheated, running on battery, above its alarm temperature or missing its air filter, or while a rule or library task raises an alarm.
+The alarm uses the beacon, the beeper, the alarm lamp beside **MUTE** and the alarm list in :ref:`5.20 Alarms <os-alarms>`. Every alarm source reports to that list: the rack itself when it runs on battery, is above its alarm temperature or misses its air filter, and its processors, rules, library tasks, dashboard tiles, sequences and linked racks. The alarm sounds while the **ALRM** switch is on and the list holds a new alarm that nobody has acknowledged, and for as long as the rack is overheated. While storage is offline the list cannot be updated, so the rack then sounds the alarm directly when it runs on battery, is above its alarm temperature or has no air filter. An alarm stays new until someone acknowledges it, even after its cause has gone, so a short event such as a 15 s UPS test also sounds the alarm until it is acknowledged.
 
-**MUTE** silences the alarm until its cause clears, after which it arms itself again. The **BEEP** DIP switch in the service bay turns the beeper off altogether, and **MAINT** suppresses the alarm entirely while you work (see :ref:`8 Maintenance <ch-maintenance>`). When the alarm will not stop, :ref:`9 Diagnostics and troubleshooting <ch-diagnostics>` explains how to find out why.
+Acknowledge alarms in the Alarms program, which **MUTE** opens when you press it with the modifier held. **MUTE** on its own silences the alarm until nothing is left to sound it, after which it arms itself again; alarms raised in the meantime stay silent as well. The **BEEP** DIP switch in the service bay turns the beeper off altogether, and **MAINT** suppresses the alarm entirely while you work (see :ref:`8 Maintenance <ch-maintenance>`). When the alarm will not stop, :ref:`9 Diagnostics and troubleshooting <ch-diagnostics>` explains how to find out why.

@@ -6,7 +6,7 @@ Appendix A: Technical data
 .. index::
    single: Technical data
 
-The figures in this appendix apply to mod version 5.12.7 with the default server settings. Where a server setting changes a figure, the setting is named; all server settings are described in :ref:`7 Configuration <ch-configuration>`, and the default position of every control is listed in :ref:`Appendix B: Factory defaults <app-b>`.
+The figures in this appendix apply to mod version 5.13.1 with the default server settings. Where a server setting changes a figure, the setting is named; all server settings are described in :ref:`7 Configuration <ch-configuration>`, and the default position of every control is listed in :ref:`Appendix B: Factory defaults <app-b>`.
 
 A.1 General
 -----------
@@ -20,9 +20,9 @@ A.1 General
    +=======================================+=====================================================+
    | Product                               | DS-8 Data Server, by Stationeer Data Systems        |
    +---------------------------------------+-----------------------------------------------------+
-   | Mod                                   | ServerRack 5.12.7                                   |
+   | Mod                                   | ServerRack 5.13.1                                   |
    +---------------------------------------+-----------------------------------------------------+
-   | Operating system                      | DS-8 OS 5.12.7, with 13 programs                    |
+   | Operating system                      | DS-8 OS 5.13.1, with 16 programs                    |
    +---------------------------------------+-----------------------------------------------------+
    | Firmware shown on the service display | FW 5.0                                              |
    +---------------------------------------+-----------------------------------------------------+
@@ -40,6 +40,8 @@ A.1 General
    +---------------------------------------+-----------------------------------------------------+
    | IC10 sockets                          | 12: 4 at the front, 8 in the rear expansion chassis |
    +---------------------------------------+-----------------------------------------------------+
+   | Module bays                           | 4, at the rear, for CPX-1, NET-1 and RF-1 modules   |
+   +---------------------------------------+-----------------------------------------------------+
    | Pins                                  | 6 (d0–d5), shared by all processors                 |
    +---------------------------------------+-----------------------------------------------------+
    | I/O ports                             | 32, of which ports 1–8 can be reached by a pin      |
@@ -47,6 +49,10 @@ A.1 General
    | Rules                                 | Up to 32                                            |
    +---------------------------------------+-----------------------------------------------------+
    | Scenes                                | 8                                                   |
+   +---------------------------------------+-----------------------------------------------------+
+   | Sequences                             | 8, of up to 16 steps each                           |
+   +---------------------------------------+-----------------------------------------------------+
+   | Dashboard tiles                       | Up to 8, each with 30 samples taken every 4 s       |
    +---------------------------------------+-----------------------------------------------------+
    | Library                               | 16 ready-made programs; up to 12 tasks at once      |
    +---------------------------------------+-----------------------------------------------------+
@@ -59,6 +65,12 @@ A.1 General
    | Debugger breakpoints                  | Up to 16 per processor                              |
    +---------------------------------------+-----------------------------------------------------+
    | Event log                             | The last 40 entries; not saved                      |
+   +---------------------------------------+-----------------------------------------------------+
+   | Alarm list                            | Every current alarm, with priorities P1–P3; a       |
+   |                                       | history of the last 40                              |
+   +---------------------------------------+-----------------------------------------------------+
+   | Linked racks                          | NET-1: on the same data network; RF-1: up to 3 km   |
+   |                                       | apart                                               |
    +---------------------------------------+-----------------------------------------------------+
 
 A.2 Electrical
@@ -85,6 +97,12 @@ The nameplate at the back reads 230 V, 16 A and 900 W maximum. That is decoratio
    | Each running processor                 | 4 W per 64 lines per tick; 8 W on the   | –                  |
    |                                        | default HI clock                        |                    |
    +----------------------------------------+-----------------------------------------+--------------------+
+   | Each CPX-1 module                      | 25 W                                    | –                  |
+   +----------------------------------------+-----------------------------------------+--------------------+
+   | Each NET-1 module                      | 4 W                                     | –                  |
+   +----------------------------------------+-----------------------------------------+--------------------+
+   | Each RF-1 module                       | 15 W                                    | –                  |
+   +----------------------------------------+-----------------------------------------+--------------------+
    | Fans                                   | Auto 15–40 W; Low 8 W; High 60 W;       | –                  |
    |                                        | Manual 4–74 W; fan test 75 W. Each step |                    |
    |                                        | of the BIOS fan idle floor adds 8 W     |                    |
@@ -93,7 +111,7 @@ The nameplate at the back reads 230 V, 16 A and 900 W maximum. That is decoratio
    |                                        | 100, 150 or 200 %), only while charging |                    |
    +----------------------------------------+-----------------------------------------+--------------------+
 
-Drives, processors and traffic count only while storage is online. A rack with eight idle drives and Auto fans at 35 °C draws 60 + 15 + 8 × 35 = 355 W; with **ECO** on, 60 + 15 + 8 × 14 = 187 W.
+Drives, processors, traffic and modules count only while storage is online. A rack with eight idle drives and Auto fans at 35 °C draws 60 + 15 + 8 × 35 = 355 W; with **ECO** on, 60 + 15 + 8 × 14 = 187 W.
 
 A.3 Thermal
 -----------
@@ -200,7 +218,8 @@ A.6 Timing
    | Data network rescan  | Once a second                                        |
    +----------------------+------------------------------------------------------+
    | Processor clock      | 32, 64, 128 or 256 lines per tick per processor;     |
-   |                      | doubled by **TURBO**; × 0.5, 1 or 2 in the BIOS      |
+   |                      | doubled by **TURBO**; × 0.5, 1 or 2 in the BIOS;     |
+   |                      | then × (1 + number of CPX-1 modules)                 |
    +----------------------+------------------------------------------------------+
    | Watchdog restart     | 3 s after a runtime error (**WDOG** DIP switch)      |
    +----------------------+------------------------------------------------------+
@@ -208,6 +227,16 @@ A.6 Timing
    |                      | later                                                |
    +----------------------+------------------------------------------------------+
    | Start-up scene       | Recalled 3 s after the start                         |
+   +----------------------+------------------------------------------------------+
+   | Link scan            | Every 2 s, while online                              |
+   +----------------------+------------------------------------------------------+
+   | Standby takeover     | 15 s after the partner was last seen                 |
+   +----------------------+------------------------------------------------------+
+   | Alarm shelving       | 1 hour                                               |
+   +----------------------+------------------------------------------------------+
+   | Sequence step faults | Set device: after 10 s without a successful write;   |
+   |                      | Wait until: after its timeout, 0 to 86,400 s (0      |
+   |                      | waits for ever)                                      |
    +----------------------+------------------------------------------------------+
    | Logger intervals     | 1, 5, 10, 30, 60 or 300 s                            |
    +----------------------+------------------------------------------------------+

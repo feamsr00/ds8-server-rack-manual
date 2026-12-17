@@ -46,11 +46,10 @@ Other devices talk to the rack in two ways. Logic values are read and written wi
    +-------------------+-----+-------------+-----------------------------------+
    | Logic type        | No. | Access      | Meaning                           |
    +===================+=====+=============+===================================+
-   | ``Mode``          | 3   | Read, write | The program on the screen,        |
-   |                   |     |             | 0–12                              |
+   | ``Mode``          | 3   | Read, write | The program on the screen, 0–15   |
    |                   |     |             | (:ref:`Table 12-3 <table-12-3>`). |
-   |                   |     |             | Writes are rounded and            |
-   |                   |     |             | limited to 0–12                   |
+   |                   |     |             | Writes are rounded and limited to |
+   |                   |     |             | 0–15                              |
    +-------------------+-----+-------------+-----------------------------------+
    | ``Error``         | 4   | Read        | 1 while the rack is switched      |
    |                   |     |             | on and overheated                 |
@@ -91,9 +90,11 @@ Other devices talk to the rack in two ways. Logic values are read and written wi
    | ``Idle``          | 37  | Read        | 1 when there is almost no         |
    |                   |     |             | read or write traffic             |
    +-------------------+-----+-------------+-----------------------------------+
-   | ``ClearMemory``   | 62  | Write       | A write of 0.5 or more            |
-   |                   |     |             | formats every bank that is        |
-   |                   |     |             | not write-protected               |
+   | ``ClearMemory``   | 62  | Write       | A write of 0.5 or more formats    |
+   |                   |     |             | every bank that is not            |
+   |                   |     |             | write-protected; from a rack      |
+   |                   |     |             | processor with a memory window,   |
+   |                   |     |             | only its window                   |
    +-------------------+-----+-------------+-----------------------------------+
    | ``LineNumber``    | 173 | Read, write | The line of the selected          |
    |                   |     |             | processor; −1 if its socket       |
@@ -111,7 +112,7 @@ Writes from outside the rack to ``Mode``, ``Lock``, ``Setting``, ``Index``, ``Li
 .. admonition:: NOTICE
    :class: note
 
-   A write of 1 to ``ClearMemory`` formats every bank that is not write-protected, at once. Only write protection prevents it once **REM** is on.
+   A write of 1 to ``ClearMemory`` formats every bank that is not write-protected, at once. Only write protection prevents it once **REM** is on, and only a memory window limits it, when the write comes from a rack processor that has one.
 
 12.3 Memory map
 ---------------
@@ -158,7 +159,11 @@ With the default 512-cell drives, addresses 0 to 4095 hold data and the 88 cells
    +-----------+--------+-------------------------------+--------------------------------+
    | 4104      | 8      | Time of day                   | Minutes                        |
    +-----------+--------+-------------------------------+--------------------------------+
-   | 4105      | 9      | Alarm active                  | 1 while the alarm is active    |
+   | 4105      | 9      | Alarm active                  | 1 while the alarm sounds or is |
+   |           |        |                               | muted: an alarm not yet        |
+   |           |        |                               | acknowledged, or the rack      |
+   |           |        |                               | overheated, with **ALRM** on   |
+   |           |        |                               | and **MAINT** off              |
    +-----------+--------+-------------------------------+--------------------------------+
    | 4106      | 10     | Drives being served           | Count                          |
    +-----------+--------+-------------------------------+--------------------------------+
@@ -215,8 +220,8 @@ With the default 512-cell drives, addresses 0 to 4095 hold data and the 88 cells
 - The status cells read 0 while the rack is not running.
 - Only the scratch cells can be written, and only while the rack is running and the BIOS setting **Scratch cells** is Read / write. A write to any other status cell is refused and counts as a fault.
 - A read from a bank that no drive serves returns 0 and counts as a fault. A write to it, or to a protected bank, is dropped and counts as a fault.
-- Addresses below 0 or above the last status cell stop the program with an error.
-- ``clr`` on the rack, or ``clrd`` with its ID, formats every bank that is not write-protected, exactly like ``ClearMemory``.
+- Addresses below 0 or above the last status cell stop the program with an error. For a rack processor with a memory window, so do data addresses at or beyond the end of the window; its status cells keep their addresses (see :ref:`11.5.1 <sec-11-5-1>`).
+- ``clr`` on the rack, or ``clrd`` with its ID, formats every bank that is not write-protected, exactly like ``ClearMemory``. From a rack processor with a memory window, it clears only the window.
 - Chips in other housings can always ``put`` into the rack, subject to write protection. **MEM WR** restrains only the rack's own processors, and does not stop ``clr`` or ``clrd``.
 
 12.4 Addresses with another drive size
@@ -244,19 +249,21 @@ A program cannot read the drive size from the rack, so keep it in a ``define`` a
    +-----+---------+-----+-----------+
    | No. | Program | No. | Program   |
    +=====+=========+=====+===========+
-   | 0   | System  | 7   | CPU       |
+   | 0   | System  | 8   | Rules     |
    +-----+---------+-----+-----------+
-   | 1   | Disks   | 8   | Rules     |
+   | 1   | Disks   | 9   | Scenes    |
    +-----+---------+-----+-----------+
-   | 2   | Editor  | 9   | Scenes    |
+   | 2   | Editor  | 10  | Library   |
    +-----+---------+-----+-----------+
-   | 3   | Perf    | 10  | Library   |
+   | 3   | Perf    | 11  | Jobs      |
    +-----+---------+-----+-----------+
-   | 4   | Network | 11  | Jobs      |
+   | 4   | Network | 12  | Dashboard |
    +-----+---------+-----+-----------+
-   | 5   | Logger  | 12  | Dashboard |
+   | 5   | Logger  | 13  | Sequences |
    +-----+---------+-----+-----------+
-   | 6   | Events  |     |           |
+   | 6   | Events  | 14  | Alarms    |
+   +-----+---------+-----+-----------+
+   | 7   | CPU     | 15  | Links     |
    +-----+---------+-----+-----------+
 
 The programs themselves are described in :ref:`5 DS-8 OS <ch-os>`.

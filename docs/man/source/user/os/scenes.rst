@@ -12,13 +12,13 @@ Scenes are snapshots of the settings of every device on the data network, which 
 -------------
 
 
-.. _figure-5-13:
+.. _figure-5-12:
 
 .. figure:: /images/os-scenes.png
    :alt: Scenes listing eight empty scenes named Day, Night, Storm, Power save, Work shift, Away, Maintenance and Emergency
    :width: 100%
 
-   **Figure 5-13** Eight empty scenes. Set the devices the way you want them, then **F1** stores the selected scene.
+   **Figure 5-12** Eight empty scenes. Set the devices the way you want them, then **F1** stores the selected scene.
 
 The list shows each scene's name and what it holds, and the Settings panel below describes the selected scene.
 

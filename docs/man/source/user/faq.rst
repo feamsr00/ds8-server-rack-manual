@@ -15,7 +15,7 @@ These are the questions that come up once the rack is running and the first surp
 Do I need drives or chips to use the rack?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-No. Rules, scenes, library tasks, print jobs and the Dashboard run inside the rack and need neither drives nor IC10 chips. Drives are needed only for the rack's memory and for backups, and chips only if you want to write your own programs.
+No. Rules, scenes, library tasks, print jobs, sequences, the Dashboard and the alarm list run inside the rack and need neither drives nor IC10 chips. Drives are needed only for the rack's memory and for backups, and chips only if you want to write your own programs.
 
 Does every player need the mod?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -30,7 +30,7 @@ Only to ask the Steam client whether its Workshop item has a newer version, so t
 How is the rack different from an ordinary IC housing?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-It is an IC housing with twelve sockets instead of one, a memory of 4,096 cells spread over eight drives, 32 I/O ports for device IDs, and an operating system with thirteen programs on top. All twelve processors share the same six pins, d0 to d5.
+It is an IC housing with twelve sockets instead of one, a memory of 4,096 cells spread over eight drives, 32 I/O ports for device IDs, and an operating system with sixteen programs on top. All twelve processors share the same six pins, d0 to d5.
 
 10.2 Power and cooling
 ----------------------
@@ -73,7 +73,7 @@ Yes, with the server setting ``DriveCapacity``, from 64 to 4,096 cells per drive
 How do I back up my work?
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The Disks program copies a whole drive to another bay. The Network program saves the patch field, I/O ports and logger devices to a drive with **F5**, and the Rules program saves all rules, scenes and library tasks to a drive with **F5**. Hold the modifier with **F5** to load them again.
+The Disks program copies a whole drive to another bay, and the Links program copies one to the same bay of a linked rack. The Network program saves the patch field, I/O ports and logger devices to a drive with **F4** and loads them with **F5**. The Rules program saves all rules, scenes, library tasks, sequences and dashboard tiles to a drive with **F5**; hold the modifier with **F5** to load them again.
 
 10.4 Programming
 ----------------
@@ -87,7 +87,12 @@ Yes. With the rack on one of its pins, any chip can ``get`` from it and ``put`` 
 Why does this manual keep warning about ``clr``?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Because a single ``clr`` on the rack, or a ``clrd`` with its ID, formats every bank that is not write-protected, all at once, and neither **REM** nor **MEM WR** prevents it. It is one short instruction with a very long reach, and it deserves the same respect as the guarded **FORMAT** button.
+Because a single ``clr`` on the rack, or a ``clrd`` with its ID, formats every bank that is not write-protected, all at once, and neither **REM** nor **MEM WR** prevents it. Only a rack processor with a memory window is limited to the cells of its window. It is one short instruction with a very long reach, and it deserves the same respect as the guarded **FORMAT** button.
+
+Can each processor have its own part of the memory?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Yes. Give it a memory window with **F4** in the CPU program, and it sees a range of cells as ``db`` 0 onwards, like the memory of an ordinary housing. Several processors can then run the same program, each on its own cells. See :ref:`11.5.1 <sec-11-5-1>`.
 
 Can each processor have its own devices on d0 to d5?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -130,7 +135,12 @@ Can I stop other players from changing my rack?
 
 Partly. The **LOCK** key switch, turned with the rack key, locks the front panel, and the **PLCK** DIP switch makes it lock the patch cables too. The service bay at the back stays open to anyone, and so does the rack's memory to any chip that can reach it, so protect the banks that matter.
 
+Can two racks share the work?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Yes, once they are linked: by cable with a NET-1 module in each, or by radio up to 3 km with an RF-1 in each. A linked rack shows the other's alarms, can back up a drive to it, and can stand by for it, taking over the automation 15 s after the other goes quiet. See :ref:`5.21 Links <os-links>`.
+
 Does the rack work with other mods?
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The SDS FieldPad tablet can mirror a rack's screen and click it remotely, StationeersLua chips run in the rack's sockets alongside IC10 chips, and the Data Centre mod's Workshop page says the two work side by side. Details are in :ref:`13 Multiplayer, saves and mods <ch-multiplayer>`.
+The SDS FieldPad tablet can mirror a rack's screen and click it remotely, StationeersLua chips run in the rack's sockets alongside IC10 chips, the rack sees devices behind Modular Switchboards cabinets, and the Data Centre mod's Workshop page says the two work side by side. Details are in :ref:`13 Multiplayer, saves and mods <ch-multiplayer>`.

@@ -70,7 +70,7 @@ The time limit exists so that a stuck airlock does not trap anyone forever, whic
 .. admonition:: NOTICE
    :class: note
 
-   A single ``clr`` from a program that points a pin at the rack, a ``clrd`` with the rack's ID, or a write of 1 to the ``ClearMemory`` logic value, formats every bank that is not write-protected, all at once. Switch on write protection for the banks you care about, and keep ``clr`` and ``clrd`` out of any program that addresses the rack.
+   A single ``clr`` from a program that points a pin at the rack, a ``clrd`` with the rack's ID, or a write of 1 to the ``ClearMemory`` logic value, formats every bank that is not write-protected, all at once. Only a rack processor with a memory window is limited to its window when it does this. Switch on write protection for the banks you care about, and keep ``clr`` and ``clrd`` out of any program that addresses the rack.
 
 The guarded **FORMAT** button and the Disks program's format and copy functions always ask before they act, but they still do exactly what they say: a copy overwrites every cell, program and backup on the target drive. Pulling a drive from a running rack is safe for the data, which simply leaves with the drive, but any bank that drive served answers 0 from then on. Write protection and backups are covered in :ref:`6 Storage and data handling <ch-storage>`.
 
@@ -119,7 +119,7 @@ If the rack runs anything important, such as an airlock or a room's climate, an 
 .. admonition:: CAUTION
    :class: warning
 
-   Rules set to "Set all alike", scene recalls and IC10 batch instructions act on every matching device on the rack's data network, including devices in rooms you may not be thinking about. Check what a scene holds before you recall it, and test new rules on a quiet afternoon.
+   Rules and sequence steps set to "Set all alike", scene recalls and IC10 batch instructions act on every matching device on the rack's data network, including devices in rooms you may not be thinking about. Check what a scene holds before you recall it, and test new rules and sequences on a quiet afternoon.
 
 2.2.7 Remote control
 ^^^^^^^^^^^^^^^^^^^^
@@ -167,6 +167,28 @@ The logic values involved are listed in :ref:`12 Logic and memory reference <ch-
 
    Two copies of the mod, for example one from the Workshop and one in the local mods folder, stop saves from loading. The mod detects this, switches the second copy off and writes a warning to the game log, but you should still remove one copy. See :ref:`13 Multiplayer, saves and mods <ch-multiplayer>`.
 
+2.2.11 Standby and takeover
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. index::
+   single: Standby and takeover
+
+.. admonition:: WARNING
+   :class: danger
+
+   A rack that stands by for a linked rack takes over by itself 15 s after it last saw its partner, and then runs its own rules, library tasks, print jobs and sequences, whatever state the partner left the devices in. Give both racks the same automation and test a takeover before you rely on it. Standby is described in :ref:`5.21 Links <os-links>`.
+
+2.2.12 Muting the alarm
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. index::
+   single: Muting the alarm
+
+.. admonition:: CAUTION
+   :class: warning
+
+   **MUTE** silences the alarm until nothing is left to sound it. Any alarm raised while it is muted stays silent too, however serious. Acknowledge alarms in :ref:`5.20 Alarms <os-alarms>` instead of muting them, so that the next one sounds.
+
 2.3 Mitigation
 --------------
 
@@ -179,7 +201,7 @@ The rack has no access control beyond a key switch and a couple of toggles, so m
 - Keep **REM** off unless something outside the rack needs to control it, and keep ``clr`` and ``clrd`` out of any program that addresses the rack.
 - Keep the rack in a pressurised room with a clean filter and its fans on Auto.
 - Fit a battery cell if the rack runs anything you cannot afford to lose for more than two minutes.
-- Read the event log after anything unexpected; it usually names the cause, and occasionally offers a joke for your trouble.
+- Acknowledge alarms rather than muting them, and read the event log after anything unexpected; it usually names the cause, and occasionally offers a joke for your trouble.
 - Test airlocks, rules and scenes with nobody standing where the consequences would land.
 
 Maintenance procedures are in :ref:`8 Maintenance <ch-maintenance>`, and the settings that change the rack's behaviour are in :ref:`7 Configuration <ch-configuration>`.

@@ -12,13 +12,13 @@ Jobs keeps the printers busy. It queues items on any fabricator on the rack's da
 -------------
 
 
-.. _figure-5-15:
+.. _figure-5-14:
 
 .. figure:: /images/os-jobs.png
    :alt: Print Jobs with a Printer panel showing none on the network, and an empty job list
    :width: 100%
 
-   **Figure 5-15** A rack with no printer on its network, and therefore not much to do.
+   **Figure 5-14** A rack with no printer on its network, and therefore not much to do.
 
 The Printer panel at the top shows the selected printer and its state, the item for a new job and the quantity. The job list below shows each job's item, quantity and state.
 
